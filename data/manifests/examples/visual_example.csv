@@ -1,0 +1,2 @@
+sample_id,dataset,modality,subject,signal_path,coords_path,target_text,image_id,block_id,category,split
+visual-example,visual,eeg,1,data/processed/visual/example.npy,data/coords/visual.npy,A fixed reference description,img001,block01,0,train

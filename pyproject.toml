@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurocomm-sharedlatent"
+version = "1.0.0"
+description = "Shared latent representation learning for EEG-to-text and sEEG-to-speech decoding"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+authors = [{name="Mohammed Salah Al-Radhi"}]
+dependencies = [
+  "torch>=2.4,<3",
+  "numpy>=1.26,<3",
+  "scipy>=1.11,<2",
+  "pandas>=2.1,<3",
+  "scikit-learn>=1.4,<2",
+  "PyYAML>=6.0,<7",
+  "tqdm>=4.66,<5",
+  "transformers>=4.44,<5",
+  "sentence-transformers>=3.0,<4",
+  "accelerate>=0.34,<2",
+  "librosa>=0.10,<1",
+  "soundfile>=0.12,<1",
+  "pystoi>=0.4,<1",
+  "jiwer>=3,<5",
+  "sacrebleu>=2.4,<3",
+  "rouge-score>=0.1.2,<1",
+  "bert-score>=0.3.13,<1",
+  "nltk>=3.8,<4",
+  "umap-learn>=0.5.6,<1",
+  "h5py>=3.10,<4",
+  "pynwb>=2.8,<4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "ruff>=0.6,<1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

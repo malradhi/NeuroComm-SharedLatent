@@ -1,0 +1,2 @@
+sample_id,dataset,modality,subject,signal_path,coords_path,target_text,sentence_id,corpus,paradigm,split
+zuco-example,zuco,eeg,S01,data/processed/zuco/example.npy,data/coords/zuco.npy,Example sentence,sent-001,zuco1,NR,train

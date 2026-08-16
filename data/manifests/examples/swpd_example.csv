@@ -1,0 +1,2 @@
+sample_id,dataset,modality,subject,signal_path,coords_path,target_text,word_id,mel_path,audio_path,split
+swpd-example,swpd,seeg,sub-01,data/processed/swpd/example.npy,data/processed/swpd/coords.npy,woord,woord,data/processed/swpd/example_mel.npy,data/processed/swpd/example.wav,train

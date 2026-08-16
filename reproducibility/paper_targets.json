@@ -1,0 +1,175 @@
+{
+  "zuco_full": {
+    "BLEU1": 24.9,
+    "BLEU4": 5.8,
+    "ROUGE_L": 27.1,
+    "METEOR": 25.2,
+    "BERTScore_F1_100": 85.8
+  },
+  "grounding": {
+    "genuine": [
+      24.9,
+      27.1,
+      85.8
+    ],
+    "zero": [
+      10.8,
+      14.6,
+      67.5
+    ],
+    "noise": [
+      11.6,
+      15.2,
+      68.8
+    ],
+    "shuffle": [
+      13.2,
+      17.0,
+      71.4
+    ],
+    "temporal_perm": [
+      17.6,
+      20.5,
+      76.8
+    ]
+  },
+  "zuco_loso": {
+    "BLEU1": 20.9,
+    "ROUGE_L": 23.8,
+    "BERTScore_F1_100": 81.9
+  },
+  "visual": {
+    "proposed_mistral": {
+      "BLEU4": 6.7,
+      "BLEU1": 27.0,
+      "ROUGE_L": 29.0,
+      "METEOR": 27.6,
+      "BERTScore_F1_100": 91.0,
+      "class_acc": 58.1
+    },
+    "proposed_deepseek": {
+      "BLEU4": 6.2,
+      "BLEU1": 26.1,
+      "ROUGE_L": 27.6,
+      "METEOR": 26.3,
+      "BERTScore_F1_100": 90.7,
+      "class_acc": 58.1
+    },
+    "conv_mistral": {
+      "BLEU4": 6.1,
+      "BLEU1": 26.0,
+      "ROUGE_L": 28.0,
+      "METEOR": 26.2,
+      "BERTScore_F1_100": 89.0,
+      "class_acc": 53.0
+    }
+  },
+  "latent": {
+    "separate": {
+      "R1": 11.8,
+      "R5": 28.9,
+      "R10": 41.6,
+      "MRR": 0.203,
+      "CKA": 0.39,
+      "cos_true": 0.47,
+      "cos_shuffle": 0.31
+    },
+    "shared_no_align": {
+      "R1": 18.7,
+      "R5": 40.8,
+      "R10": 55.1,
+      "MRR": 0.291,
+      "CKA": 0.51,
+      "cos_true": 0.58,
+      "cos_shuffle": 0.32
+    },
+    "full": {
+      "R1": 26.3,
+      "R5": 53.6,
+      "R10": 67.8,
+      "MRR": 0.397,
+      "CKA": 0.64,
+      "cos_true": 0.71,
+      "cos_shuffle": 0.31
+    }
+  },
+  "acoustic": {
+    "linear": {
+      "pearson": 0.694,
+      "mel_l1": 8.0
+    },
+    "transformer": {
+      "pearson": 0.806,
+      "mel_l1": 6.5
+    },
+    "conformer": {
+      "pearson": 0.885,
+      "mel_l1": 5.2
+    },
+    "full": {
+      "pearson": 0.968,
+      "mel_l1": 3.5
+    }
+  },
+  "intelligibility": {
+    "linear": {
+      "stoi": 0.36,
+      "estoi": 0.28,
+      "word_acc": 12.8,
+      "cer": 0.72
+    },
+    "transformer": {
+      "stoi": 0.44,
+      "estoi": 0.35,
+      "word_acc": 23.5,
+      "cer": 0.58
+    },
+    "conformer": {
+      "stoi": 0.52,
+      "estoi": 0.43,
+      "word_acc": 35.9,
+      "cer": 0.44
+    },
+    "full": {
+      "stoi": 0.59,
+      "estoi": 0.51,
+      "word_acc": 46.2,
+      "cer": 0.34
+    }
+  },
+  "diffusion_controls": {
+    "full": 3.5,
+    "mel_only": 4.1,
+    "shuffled_neural": 4.7
+  },
+  "ablation": {
+    "separate": {
+      "bertscore": 84.6,
+      "mel_l1": 4.2,
+      "R1": 11.8
+    },
+    "shared_no_align": {
+      "bertscore": 85.2,
+      "mel_l1": 3.9,
+      "R1": 18.7
+    },
+    "full": {
+      "bertscore": 85.8,
+      "mel_l1": 3.5,
+      "R1": 26.3
+    },
+    "transformer": {
+      "bertscore": 84.9,
+      "mel_l1": 6.5,
+      "R1": 20.4
+    },
+    "mean_pool": {
+      "bertscore": 85.1,
+      "R1": 22.1
+    },
+    "single_prefix": {
+      "bertscore": 84.7
+    }
+  },
+  "statistics": 
+}

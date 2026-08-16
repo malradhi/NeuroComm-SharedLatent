@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+title: "NeuroComm-SharedLatent"
+type: software
+authors:
+  - family-names: "Al-Radhi"
+    given-names: "Mohammed Salah"
+  - family-names: "Akaaboune"
+    given-names: "Fatima Ezzahra"
+  - family-names: "Shurid"
+    given-names: "Sadi"
+  - family-names: "Shende"
+    given-names: "Ayush"
+  - family-names: "Németh"
+    given-names: "Géza"
+version: 1.0.0
+date-released: 2026-08-15
+repository-code: "https://github.com/<YOUR-USERNAME>/NeuroComm-SharedLatent"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Learning a Shared Latent Representation for Neural Text and Speech Decoding from Brain Signals"
+  authors:
+    - family-names: "Al-Radhi"
+      given-names: "Mohammed Salah"
+    - family-names: "Akaaboune"
+      given-names: "Fatima Ezzahra"
+    - family-names: "Shurid"
+      given-names: "Sadi"
+    - family-names: "Shende"
+      given-names: "Ayush"
+    - family-names: "Németh"
+      given-names: "Géza"
+  year: 2026

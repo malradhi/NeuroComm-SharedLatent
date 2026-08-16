@@ -1,0 +1,63 @@
+experiment:
+  name: shared_no_alignment
+  output_dir: runs/shared_no_alignment
+  seeds: [13, 42, 2026]
+
+data:
+  zuco_manifest: data/manifests/zuco_split.csv
+  visual_manifest: data/manifests/visual_split.csv
+  swpd_manifest: data/manifests/swpd_fold0.csv
+  batch_size: 8
+  num_workers: 4
+  mel_stats_path: data/processed/normalization/swpd_mel_stats.npz
+
+model:
+  d_model: 256
+  encoder_blocks: 6
+  heads: 8
+  ff_dim: 1024
+  conv_kernel: 31
+  dropout: 0.1
+  eeg_stride: 5
+  seeg_stride: 1
+  prefix_tokens: 8
+  llm_name: mistralai/Mistral-7B-v0.1
+  labse_name: sentence-transformers/LaBSE
+  alignment_dim: 768
+  alignment_temperature: 0.07
+  share_encoder: true
+  use_alignment: false
+  acoustic_decoder_blocks: 4
+  mel_bins: 80
+
+diffusion:
+  residual_blocks: 6
+  base_width: 128
+  timestep_dim: 256
+  train_steps: 1000
+  ddim_steps: 50
+
+training:
+  stage1_lr: 0.0003
+  stage2_lr: 0.0001
+  weight_decay: 0.01
+  grad_clip: 1.0
+  warmup_fraction: 0.10
+  max_epochs: 100
+  patience: 10
+  grad_accum_steps: 4
+  lambda_mel: 1.0
+  lambda_align: 0.0
+  amp: true
+
+evaluation:
+  max_generation_tokens: 64
+  bertscore_model: roberta-large
+  griffin_lim_iters: 64
+  sample_rate: 16000
+  n_fft: 1024
+  win_length: 400
+  hop_length: 160
+  n_mels: 80
+  whisper_model: null  
+  temporal_block_samples: 50  
