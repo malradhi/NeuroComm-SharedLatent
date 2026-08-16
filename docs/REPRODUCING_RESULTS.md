@@ -57,7 +57,6 @@ Archive trial-level outputs, not just aggregate numbers:
 
 Use `scripts/run_statistics.py` on paired trial outputs. Seed-level predictions must first be averaged within participant. The script performs two-sided Wilcoxon signed-rank tests, Holm correction, absolute rank-biserial effect magnitude, and hierarchical bootstrap confidence intervals.
 
-The comparator files must represent the **final matched comparator stated in the manuscript**. Never reuse statistics computed against an older baseline after changing the table comparator.
 
 ## 9. What to archive with the release
 
@@ -70,6 +69,3 @@ The comparator files must represent the **final matched comparator stated in the
 - commands used for every table/figure;
 - the exact fixed Hugging Face model revisions/checkpoints.
 
-## Local structural validation
-
-`python scripts/smoke_end_to_end.py` runs the complete repository plumbing on synthetic data without downloading participant data or LLM weights. It is a **software test only** and its numbers must never be cited as scientific results.
