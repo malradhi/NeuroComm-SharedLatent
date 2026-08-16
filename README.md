@@ -17,8 +17,8 @@ This repository implements the paper's two-stage neural communication framework:
 ## Repository structure
 
 ```text
-configs/                     paper-aligned YAML configurations
-data/                        manifest examples (no copyrighted datasets)
+configs/                     YAML configurations
+data/                        manifest examples
 docs/                        data format and reproduction guide
 reproducibility/             manuscript/code mapping and release checklist
 scripts/                     preprocessing, training, evaluation, statistics
@@ -26,16 +26,11 @@ src/neurocomm/               reusable Python package
 tests/                       leakage and model-shape unit tests
 ```
 
-## Recommended repository name
-
-`NeuroComm-SharedLatent`
-
-It is descriptive, searchable, and directly reflects the central contribution without overclaiming a clinical product.
 
 ## Installation
 
 ```bash
-git clone https://github.com/<malradhi>/NeuroComm-SharedLatent.git
+git clone https://github.com/malradhi/NeuroComm-SharedLatent.git
 cd NeuroComm-SharedLatent
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\\Scripts\\activate
@@ -53,17 +48,16 @@ pytest -q
 python scripts/smoke_end_to_end.py
 ```
 
-The synthetic smoke test exercises data preparation, leakage-safe splitting, training-only normalization, one Stage-1 optimization pass, checkpoint reload, Stage-2 diffusion, DDIM sampling, waveform inversion, grounding controls, latent analyses and statistics. Its synthetic metric values are **not paper results**.
+The synthetic smoke test exercises data preparation, leakage-safe splitting, training-only normalization, one Stage-1 optimization pass, checkpoint reload, Stage-2 diffusion, DDIM sampling, waveform inversion, grounding controls, latent analyses and statistics.
 
 ## Data
 
-The repository does **not** redistribute participant data. Download each dataset under its original terms and convert it to the canonical manifest format described in `docs/DATA_FORMAT.md`.
+Download each dataset under its original terms and convert it to the canonical manifest format described in `docs/DATA_FORMAT.md`.
 
 - **ZuCo 1.0/2.0**: use the public MATLAB/preprocessed releases and export complete sentence-level 105-channel EEG trials.
 - **Visual-semantic EEG**: `scripts/prepare_visual_eeg.py` reads the original PyTorch `.pth` representation and an explicit split file; fixed textual descriptions are supplied separately through a CSV so the provenance is auditable.
 - **SingleWordProductionDutch (SWPD)**: use the official iBIDS/NWB release and its feature-extraction scripts, then export HFA trials and synchronized audio to the canonical format.
 
-No image is used as a model input at EEG-to-text inference.
 
 ## Canonical pipeline
 
@@ -105,7 +99,6 @@ python scripts/fit_mel_normalization.py --manifest data/manifests/swpd_fold0.csv
   --output data/processed/normalization/swpd_mel_stats.npz
 ```
 
-These statistics are fitted from training rows/frames only. The diffusion model uses normalized Mel values internally and predictions are denormalized before paper-scale Mel metrics.
 
 ### 3. Cache frozen LaBSE anchors
 
@@ -164,7 +157,7 @@ python scripts/evaluate_diffusion_controls.py --config configs/full.yaml \
   --diffusion runs/full/seed13/best_diffusion.pt
 ```
 
-`evaluate_acoustic.py` always reports Mel-L1, Pearson, STOI and eSTOI. Whisper word accuracy/CER are enabled only after setting the **exact fixed Whisper checkpoint** in `configs/full.yaml` or with `--whisper-model`; the release deliberately does not guess this manuscript-specific detail.
+`evaluate_acoustic.py` always reports Mel-L1, Pearson, STOI and eSTOI. Whisper word accuracy/CER are enabled only after setting the **exact fixed Whisper checkpoint** in `configs/full.yaml` or with `--whisper-model`.
 
 ### 7. Participant-level statistics
 
@@ -193,7 +186,7 @@ The release has two separate validation levels:
 
 ## Citation
 
-Please cite the associated paper. A `CITATION.cff` file is included and should be updated with the final DOI once available.
+Please cite the associated paper.
 
 ## License
 
