@@ -40,6 +40,3 @@ Official sources:
 
 SWPD is distributed in iBIDS/NWB form. The original project provides `extract_features.py` for neural traces, synchronized audio and event markers. To avoid guessing release-specific NWB paths, this repository uses that official loader for NWB/event alignment. If broadband synchronized trial arrays are exported, `scripts/extract_swpd_hfa.py` applies the paper-specific 70--170 Hz transform, 50-Hz-harmonic attenuation, Hilbert envelope, 50-ms averaging window and 10-ms hop. `prepare_swpd.py` then creates 80-bin log-Mel targets. `build_splits.py` supports the manuscript trial-fold protocol plus stronger `word-disjoint`, `loso`, and `loso-word-disjoint` protocols. Signal normalization is fitted from training data only. Diffusion Mel normalization is also fitted from training frames only and is inverted before reporting Mel-domain paper metrics.
 
-## Archival recommendation
-
-For a final reproducibility release, commit the exact **export scripts, split manifests, annotation/caption file, and SHA256 hashes** used to produce the submitted tables. Do not commit raw participant data when the dataset terms prohibit redistribution.
